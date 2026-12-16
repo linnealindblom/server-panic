@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b7l51i8ceoe8h"
+
+[deps]
+
+files=["res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.name.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.file.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.width.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.height.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.pivot.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.pivot.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.atlas.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.atlas.translation"]
+
+source_file="res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.csv"
+dest_files=["res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.name.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.file.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.width.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.height.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.pivot.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.pivot.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.atlas.translation", "res://wasteland_survival_salvage_workshop_sprites_v1.0/asset_index.atlas.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
