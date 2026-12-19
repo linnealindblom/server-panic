@@ -1994,34 +1994,8 @@ text = "[E] Repair Server"
 horizontal_alignment = 1
 resize_font_to_fit = true
 
-[node name="Server2" type="StaticBody2D" parent="Servers" unique_id=1368612004]
-position = Vector2(286, 179)
-scale = Vector2(0.2, 0.2)
-script = ExtResource("6_0jf61")
-
-[node name="Sprite2D" type="Sprite2D" parent="Servers/Server2" unique_id=2094302219]
-position = Vector2(0, -20.50003)
-scale = Vector2(1, 1.320313)
-texture = ExtResource("6_jvgkm")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Servers/Server2" unique_id=2139216156]
-shape = SubResource("RectangleShape2D_ufsv1")
-
-[node name="interactionArea" type="Area2D" parent="Servers/Server2" unique_id=1799657873]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Servers/Server2/interactionArea" unique_id=712492043]
-position = Vector2(2.086158e-07, 34.99992)
-rotation = -3.0927234
-shape = SubResource("CircleShape2D_dh7x0")
-
-[node name="InteractionLabel" type="Label" parent="Servers/Server2" unique_id=1405159271]
-offset_left = -100.0
-offset_top = 53.666626
-offset_right = 115.0
-offset_bottom = 99.99988
-text = "[E] Repair Server"
-horizontal_alignment = 1
-resize_font_to_fit = true
+[node name="FailureTimer" type="Timer" parent="Servers/Server" unique_id=118175608]
+one_shot = true
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=827705618]
 position = Vector2(319, 218)
@@ -2044,5 +2018,4 @@ position_smoothing_enabled = true
 
 [connection signal="body_entered" from="Servers/Server/interactionArea" to="Servers/Server" method="_on_interaction_area_body_entered"]
 [connection signal="body_exited" from="Servers/Server/interactionArea" to="Servers/Server" method="_on_interaction_area_body_exited"]
-[connection signal="body_entered" from="Servers/Server2/interactionArea" to="Servers/Server2" method="_on_interaction_area_body_entered"]
-[connection signal="body_exited" from="Servers/Server2/interactionArea" to="Servers/Server2" method="_on_interaction_area_body_exited"]
+[connection signal="timeout" from="Servers/Server/FailureTimer" to="Servers/Server" method="_on_failure_timer_timeout"]
