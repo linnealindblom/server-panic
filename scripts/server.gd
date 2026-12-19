@@ -1,3 +1,4 @@
+class_name Server
 extends StaticBody2D
 
 enum ServerState{
@@ -14,7 +15,6 @@ enum ServerState{
 @onready var label: Label = $InteractionLabel
 @onready var status_light = $StatusLight
 
-var player_nearby: bool = false
 var state: ServerState = ServerState.OFFLINE
 
 func _ready() -> void:
@@ -22,10 +22,6 @@ func _ready() -> void:
 	state = ServerState.ONLINE
 	update_server_status()
 	start_failure_timer()	
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and player_nearby:
-		repair()
 
 func repair() -> void:
 	if state != ServerState.ONLINE:
@@ -40,7 +36,7 @@ func update_server_status() -> void:
 		
 func update_label() -> void:
 	if state == ServerState.ONLINE:
-		label.text = "Server online"
+		label.text = ""
 	else:
 		label.text = "[E] Repair Server"
 
@@ -53,19 +49,20 @@ func update_status_light() -> void:
 		ServerState.OFFLINE:
 			status_light.set_color(Color.RED)
 
+func set_selected(selected: bool) -> void:
+	label.visible = selected
+
 #######################
 # INTERACTIONS
 #######################
 
 func _on_interaction_area_body_entered(body: Node2D) -> void:
-	if body.name == "Player":
-		player_nearby = true
-		label.show()
+	if body is Player:
+		body.add_nearby_server(self)
 
 func _on_interaction_area_body_exited(body: Node2D) -> void:
-	if body.name == "Player":
-		player_nearby = false
-		label.hide()
+	if body is Player:
+		body.remove_nearby_server(self)
 
 func start_failure_timer() -> void:
 	var time = randf_range(min_failure_time, max_failure_time)

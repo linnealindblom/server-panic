@@ -1556,7 +1556,7 @@ texture = ExtResource("2_grtci")
 sources/0 = SubResource("TileSetAtlasSource_jvgkm")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ufsv1"]
-size = Vector2(130, 126.666626)
+size = Vector2(130, 58.333435)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dh7x0"]
 radius = 125.099915
@@ -1964,29 +1964,35 @@ tile_set = SubResource("TileSet_grtci")
 
 [node name="Furniture" type="TileMapLayer" parent="Tilemaps" unique_id=1056498532]
 
-[node name="Servers" type="Node2D" parent="." unique_id=713561311]
+[node name="Entities" type="Node2D" parent="." unique_id=446896870]
+y_sort_enabled = true
 
-[node name="Server" type="StaticBody2D" parent="Servers" unique_id=96246186]
+[node name="Servers" type="Node2D" parent="Entities" unique_id=713561311]
+y_sort_enabled = true
+
+[node name="Server" type="StaticBody2D" parent="Entities/Servers" unique_id=96246186]
 position = Vector2(236, 179.00002)
 scale = Vector2(0.2, 0.2)
 script = ExtResource("6_0jf61")
 
-[node name="Sprite2D" type="Sprite2D" parent="Servers/Server" unique_id=1826652263]
+[node name="Sprite2D" type="Sprite2D" parent="Entities/Servers/Server" unique_id=1826652263]
 position = Vector2(0, -20.50003)
 scale = Vector2(1, 1.320313)
 texture = ExtResource("6_jvgkm")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Servers/Server" unique_id=1303094733]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Servers/Server" unique_id=1303094733]
+position = Vector2(0, 34.166626)
+scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_ufsv1")
 
-[node name="interactionArea" type="Area2D" parent="Servers/Server" unique_id=662330291]
+[node name="interactionArea" type="Area2D" parent="Entities/Servers/Server" unique_id=662330291]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Servers/Server/interactionArea" unique_id=1557710999]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Servers/Server/interactionArea" unique_id=1557710999]
 position = Vector2(2.086158e-07, 34.99992)
 rotation = -3.0927234
 shape = SubResource("CircleShape2D_dh7x0")
 
-[node name="InteractionLabel" type="Label" parent="Servers/Server" unique_id=1590986663]
+[node name="InteractionLabel" type="Label" parent="Entities/Servers/Server" unique_id=1590986663]
 offset_left = -100.0
 offset_top = 53.666626
 offset_right = 115.0
@@ -1995,32 +2001,155 @@ text = "[E] Repair Server"
 horizontal_alignment = 1
 resize_font_to_fit = true
 
-[node name="FailureTimer" type="Timer" parent="Servers/Server" unique_id=118175608]
+[node name="FailureTimer" type="Timer" parent="Entities/Servers/Server" unique_id=118175608]
 one_shot = true
 
-[node name="StatusLight" type="Node2D" parent="Servers/Server" unique_id=1338942579]
+[node name="StatusLight" type="Node2D" parent="Entities/Servers/Server" unique_id=1338942579]
 position = Vector2(0, -140.00006)
 script = ExtResource("5_0jf61")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=827705618]
+[node name="Server2" type="StaticBody2D" parent="Entities/Servers" unique_id=970173055]
+position = Vector2(270, 179)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("6_0jf61")
+
+[node name="Sprite2D" type="Sprite2D" parent="Entities/Servers/Server2" unique_id=1938239990]
+position = Vector2(0, -20.50003)
+scale = Vector2(1, 1.320313)
+texture = ExtResource("6_jvgkm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Servers/Server2" unique_id=1267656214]
+position = Vector2(0, 34.166626)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_ufsv1")
+
+[node name="interactionArea" type="Area2D" parent="Entities/Servers/Server2" unique_id=2123044523]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Servers/Server2/interactionArea" unique_id=1651190620]
+position = Vector2(2.086158e-07, 34.99992)
+rotation = -3.0927234
+shape = SubResource("CircleShape2D_dh7x0")
+
+[node name="InteractionLabel" type="Label" parent="Entities/Servers/Server2" unique_id=1926906845]
+offset_left = -100.0
+offset_top = 53.666626
+offset_right = 115.0
+offset_bottom = 99.99988
+text = "[E] Repair Server"
+horizontal_alignment = 1
+resize_font_to_fit = true
+
+[node name="FailureTimer" type="Timer" parent="Entities/Servers/Server2" unique_id=679427064]
+one_shot = true
+
+[node name="StatusLight" type="Node2D" parent="Entities/Servers/Server2" unique_id=453310696]
+position = Vector2(0, -140.00006)
+script = ExtResource("5_0jf61")
+
+[node name="Server3" type="StaticBody2D" parent="Entities/Servers" unique_id=1865737137]
+position = Vector2(302, 179)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("6_0jf61")
+
+[node name="Sprite2D" type="Sprite2D" parent="Entities/Servers/Server3" unique_id=559333917]
+position = Vector2(0, -20.50003)
+scale = Vector2(1, 1.320313)
+texture = ExtResource("6_jvgkm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Servers/Server3" unique_id=1656803020]
+position = Vector2(0, 34.166626)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_ufsv1")
+
+[node name="interactionArea" type="Area2D" parent="Entities/Servers/Server3" unique_id=1528429476]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Servers/Server3/interactionArea" unique_id=1136544711]
+position = Vector2(2.086158e-07, 34.99992)
+rotation = -3.0927234
+shape = SubResource("CircleShape2D_dh7x0")
+
+[node name="InteractionLabel" type="Label" parent="Entities/Servers/Server3" unique_id=1663006751]
+offset_left = -100.0
+offset_top = 53.666626
+offset_right = 115.0
+offset_bottom = 99.99988
+text = "[E] Repair Server"
+horizontal_alignment = 1
+resize_font_to_fit = true
+
+[node name="FailureTimer" type="Timer" parent="Entities/Servers/Server3" unique_id=158987577]
+one_shot = true
+
+[node name="StatusLight" type="Node2D" parent="Entities/Servers/Server3" unique_id=837132125]
+position = Vector2(0, -140.00006)
+script = ExtResource("5_0jf61")
+
+[node name="Server4" type="StaticBody2D" parent="Entities/Servers" unique_id=1386101136]
+position = Vector2(236, 223)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("6_0jf61")
+
+[node name="Sprite2D" type="Sprite2D" parent="Entities/Servers/Server4" unique_id=169747508]
+position = Vector2(0, -20.50003)
+scale = Vector2(1, 1.320313)
+texture = ExtResource("6_jvgkm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Servers/Server4" unique_id=736790753]
+position = Vector2(0, 34.166626)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_ufsv1")
+
+[node name="interactionArea" type="Area2D" parent="Entities/Servers/Server4" unique_id=968416330]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Servers/Server4/interactionArea" unique_id=1273324468]
+position = Vector2(2.086158e-07, 34.99992)
+rotation = -3.0927234
+shape = SubResource("CircleShape2D_dh7x0")
+
+[node name="InteractionLabel" type="Label" parent="Entities/Servers/Server4" unique_id=1910945399]
+offset_left = -100.0
+offset_top = 53.666626
+offset_right = 115.0
+offset_bottom = 99.99988
+text = "[E] Repair Server"
+horizontal_alignment = 1
+resize_font_to_fit = true
+
+[node name="FailureTimer" type="Timer" parent="Entities/Servers/Server4" unique_id=1206267412]
+one_shot = true
+
+[node name="StatusLight" type="Node2D" parent="Entities/Servers/Server4" unique_id=739084206]
+position = Vector2(0, -84.999985)
+script = ExtResource("5_0jf61")
+
+[node name="Player" type="CharacterBody2D" parent="Entities" unique_id=827705618]
 position = Vector2(319, 218)
 motion_mode = 1
 script = ExtResource("1_ynfnh")
 speed = 50.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=407574082]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Player" unique_id=407574082]
 position = Vector2(0, 13.5)
 shape = SubResource("RectangleShape2D_q7si5")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=583854002]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Entities/Player" unique_id=583854002]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_uge0v")
 animation = &"idle_down"
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=359433475]
+[node name="Camera2D" type="Camera2D" parent="Entities/Player" unique_id=359433475]
 zoom = Vector2(3, 3)
 position_smoothing_enabled = true
 
-[connection signal="body_entered" from="Servers/Server/interactionArea" to="Servers/Server" method="_on_interaction_area_body_entered"]
-[connection signal="body_exited" from="Servers/Server/interactionArea" to="Servers/Server" method="_on_interaction_area_body_exited"]
-[connection signal="timeout" from="Servers/Server/FailureTimer" to="Servers/Server" method="_on_failure_timer_timeout"]
+[connection signal="body_entered" from="Entities/Servers/Server/interactionArea" to="Entities/Servers/Server" method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="Entities/Servers/Server/interactionArea" to="Entities/Servers/Server" method="_on_interaction_area_body_exited"]
+[connection signal="timeout" from="Entities/Servers/Server/FailureTimer" to="Entities/Servers/Server" method="_on_failure_timer_timeout"]
+[connection signal="body_entered" from="Entities/Servers/Server2/interactionArea" to="Entities/Servers/Server2" method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="Entities/Servers/Server2/interactionArea" to="Entities/Servers/Server2" method="_on_interaction_area_body_exited"]
+[connection signal="timeout" from="Entities/Servers/Server2/FailureTimer" to="Entities/Servers/Server2" method="_on_failure_timer_timeout"]
+[connection signal="body_entered" from="Entities/Servers/Server3/interactionArea" to="Entities/Servers/Server3" method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="Entities/Servers/Server3/interactionArea" to="Entities/Servers/Server3" method="_on_interaction_area_body_exited"]
+[connection signal="timeout" from="Entities/Servers/Server3/FailureTimer" to="Entities/Servers/Server3" method="_on_failure_timer_timeout"]
+[connection signal="body_entered" from="Entities/Servers/Server4/interactionArea" to="Entities/Servers/Server4" method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="Entities/Servers/Server4/interactionArea" to="Entities/Servers/Server4" method="_on_interaction_area_body_exited"]
+[connection signal="timeout" from="Entities/Servers/Server4/FailureTimer" to="Entities/Servers/Server4" method="_on_failure_timer_timeout"]

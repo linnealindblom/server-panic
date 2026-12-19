@@ -1,9 +1,14 @@
+class_name Player
 extends CharacterBody2D
 
 @export var speed: float = 300.0
 
 @onready var sprite = $AnimatedSprite2D
 var facing: String = "down"
+
+var selected_server: Server = null
+
+var nearby_servers: Array[Server] = []
 
 func _physics_process(_delta: float) -> void:
 	var dir = Input.get_vector(
@@ -19,11 +24,10 @@ func _physics_process(_delta: float) -> void:
 		dir.x = 0.0
 
 	velocity = dir.normalized() * speed
-
-	velocity = dir * speed
 	update_animation(dir)
 
 	move_and_slide()
+	update_selected_server()
 	
 func update_animation(direction: Vector2) -> void:
 	if direction == Vector2.ZERO:
@@ -42,3 +46,45 @@ func update_animation(direction: Vector2) -> void:
 			facing = "up"
 
 	sprite.play("walk_" + facing)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact"):
+		if selected_server != null:
+			selected_server.repair()
+
+
+func update_selected_server() -> void:
+	var closest = get_closest_server()
+
+	if closest == selected_server:
+		return
+
+	if selected_server != null:
+		selected_server.set_selected(false)
+
+	selected_server = closest
+
+	if selected_server != null:
+		selected_server.set_selected(true)
+
+func add_nearby_server(server: Server) -> void:
+	if not nearby_servers.has(server):
+		nearby_servers.append(server)
+
+func remove_nearby_server(server: Server) -> void:
+	nearby_servers.erase(server)
+
+func get_closest_server() -> Server:
+	var closest: Server = null
+	var closest_distance: float = INF
+
+	for server in nearby_servers:
+		var distance = global_position.distance_to(
+			server.global_position
+		)
+
+		if distance < closest_distance:
+			closest_distance = distance
+			closest = server
+
+	return closest
