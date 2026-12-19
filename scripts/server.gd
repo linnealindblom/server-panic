@@ -23,6 +23,9 @@ func _ready() -> void:
 	update_server_status()
 	start_failure_timer()	
 
+func interact() -> void:
+	repair()
+
 func repair() -> void:
 	if state != ServerState.ONLINE:
 		state = ServerState.ONLINE

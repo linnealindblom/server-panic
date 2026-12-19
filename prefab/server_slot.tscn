@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dum4jtvamfm7k"]
+
+[ext_resource type="Script" uid="uid://rvnfilymkkjd" path="res://scripts/server_slot.gd" id="1_frldc"]
+[ext_resource type="PackedScene" uid="uid://5sc7e4ktx0l6" path="res://prefab/server.tscn" id="2_4saf0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cs4mh"]
+radius = 15.0
+
+[node name="ServerSlot" type="Node2D" unique_id=1196124422]
+script = ExtResource("1_frldc")
+server_prefab = ExtResource("2_4saf0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=344116041]
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1301536853]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=2036379000]
+shape = SubResource("CircleShape2D_cs4mh")
+
+[node name="InteractionLabel" type="Label" parent="." unique_id=500249975]
+offset_left = -25.0
+offset_top = -20.0
+offset_right = 29.0
+offset_bottom = -8.0
+text = "[E] Buy server"
+resize_font_to_fit = true
+minimum_font_size = 8
+
+[connection signal="body_entered" from="InteractionArea" to="." method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="InteractionArea" to="." method="_on_interaction_area_body_exited"]

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://5sc7e4ktx0l6"]
+
+[ext_resource type="Script" uid="uid://cjvv36f5vq31r" path="res://scripts/server.gd" id="1_bommn"]
+[ext_resource type="Texture2D" uid="uid://dc3g3mj7rpqdg" path="res://icon.svg" id="2_it4ia"]
+[ext_resource type="Script" uid="uid://rajsd5kd31dp" path="res://scripts/status_light.gd" id="3_aimsd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ufsv1"]
+size = Vector2(130, 58.333435)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0jf61"]
+size = Vector2(216.2088, 95.266075)
+
+[node name="Server" type="StaticBody2D" unique_id=220201591]
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_bommn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2117687269]
+position = Vector2(0, -20.50003)
+scale = Vector2(1, 1.320313)
+texture = ExtResource("2_it4ia")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2048778296]
+position = Vector2(0, 34.166626)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_ufsv1")
+
+[node name="interactionArea" type="Area2D" parent="." unique_id=1526485663]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactionArea" unique_id=1096730322]
+position = Vector2(-5.302246, 87.29523)
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_0jf61")
+
+[node name="InteractionLabel" type="Label" parent="." unique_id=1473219318]
+offset_left = -110.0
+offset_top = -144.99997
+offset_right = 105.0
+offset_bottom = -98.66672
+text = "[E] Repair Server"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="FailureTimer" type="Timer" parent="." unique_id=515551053]
+one_shot = true
+
+[node name="StatusLight" type="Node2D" parent="." unique_id=904587407]
+position = Vector2(39.999996, -79.99999)
+script = ExtResource("3_aimsd")
+
+[connection signal="body_entered" from="interactionArea" to="." method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="interactionArea" to="." method="_on_interaction_area_body_exited"]
+[connection signal="timeout" from="FailureTimer" to="." method="_on_failure_timer_timeout"]

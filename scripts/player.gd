@@ -7,6 +7,7 @@ extends CharacterBody2D
 var facing: String = "down"
 
 var selected_server: Server = null
+var selected_server_slot: ServerSlot = null
 
 var nearby_servers: Array[Server] = []
 
@@ -51,6 +52,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		if selected_server != null:
 			selected_server.repair()
+		elif selected_server_slot != null:
+			selected_server_slot.spawn_server()
 
 
 func update_selected_server() -> void:
@@ -88,3 +91,21 @@ func get_closest_server() -> Server:
 			closest = server
 
 	return closest
+
+func update_server_slot(server_slot: ServerSlot) -> void:
+	if selected_server_slot == server_slot:
+		return
+
+	if selected_server_slot != null:
+		selected_server_slot.set_selected(false)
+
+	selected_server_slot = server_slot
+
+	if selected_server_slot != null:
+		selected_server_slot.set_selected(true)
+
+
+func remove_server_slot(server_slot: ServerSlot) -> void:
+	if selected_server_slot != null and selected_server_slot == server_slot:
+		selected_server_slot.set_selected(false)
+		selected_server_slot = null
