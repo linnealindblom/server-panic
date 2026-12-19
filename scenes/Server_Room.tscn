@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://w4dgh4ddi0d7" path="res://scripts/player.gd" id="1_ynfnh"]
 [ext_resource type="Texture2D" uid="uid://cxfe338oq7ysr" path="res://art/Modern tiles_Free/Interiors_free/16x16/Interiors_free_16x16.png" id="2_grtci"]
 [ext_resource type="Texture2D" uid="uid://bvfgh06u3io0m" path="res://art/Modern tiles_Free/Characters_free/Amelia_idle_anim_16x16.png" id="4_q7si5"]
+[ext_resource type="Script" uid="uid://rajsd5kd31dp" path="res://scripts/status_light.gd" id="5_0jf61"]
 [ext_resource type="Texture2D" uid="uid://dbynfqiwyxb53" path="res://art/Modern tiles_Free/Characters_free/Amelia_run_16x16.png" id="5_grtci"]
 [ext_resource type="Script" uid="uid://cjvv36f5vq31r" path="res://scripts/server.gd" id="6_0jf61"]
 [ext_resource type="Texture2D" uid="uid://dc3g3mj7rpqdg" path="res://icon.svg" id="6_jvgkm"]
@@ -1996,6 +1997,10 @@ resize_font_to_fit = true
 
 [node name="FailureTimer" type="Timer" parent="Servers/Server" unique_id=118175608]
 one_shot = true
+
+[node name="StatusLight" type="Node2D" parent="Servers/Server" unique_id=1338942579]
+position = Vector2(0, -140.00006)
+script = ExtResource("5_0jf61")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=827705618]
 position = Vector2(319, 218)
