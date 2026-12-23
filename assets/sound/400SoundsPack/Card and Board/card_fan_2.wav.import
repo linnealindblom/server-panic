@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://mqsvu1psve88"
+path="res://.godot/imported/card_fan_2.wav-7966759d889b623145e61e55714b19cc.sample"
+
+[deps]
+
+source_file="res://assets/sound/400SoundsPack/Card and Board/card_fan_2.wav"
+dest_files=["res://.godot/imported/card_fan_2.wav-7966759d889b623145e61e55714b19cc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

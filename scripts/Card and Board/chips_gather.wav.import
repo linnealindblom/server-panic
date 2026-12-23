@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ytyg5u08s3h4"
+path="res://.godot/imported/chips_gather.wav-6cc573f2b5bd50d2da6788394a3d651e.sample"
+
+[deps]
+
+source_file="res://scripts/Card and Board/chips_gather.wav"
+dest_files=["res://.godot/imported/chips_gather.wav-6cc573f2b5bd50d2da6788394a3d651e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

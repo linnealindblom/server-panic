@@ -48,10 +48,10 @@ func update_status_light() -> void:
 			status_light.set_color(Color.GREEN)
 
 		ServerState.WARNING:
-			status_light.set_color(Color.YELLOW)
+			status_light.set_color(Color.YELLOW, 0.6)
 
 		ServerState.OFFLINE:
-			status_light.set_color(Color.RED)
+			status_light.set_color(Color.RED, 0.2)
 
 
 #######################
@@ -66,17 +66,28 @@ func start_failure_timer() -> void:
 func _on_failure_timer_timeout() -> void:
 	match state:
 		ServerState.ONLINE:
-			state = ServerState.WARNING
-			start_failure_timer()
-			print("Server problem!")
+			trigger_warning()
 
 		ServerState.WARNING:
-			state = ServerState.OFFLINE
-			failure_timer.stop()
-			print("Server failure!")
+			trigger_failure()
 
+func trigger_warning() -> void:
+	if state != ServerState.ONLINE:
+		return
+
+	state = ServerState.WARNING
 	update_server_status()
+	start_failure_timer()
 
+
+func trigger_failure() -> void:
+	if state == ServerState.OFFLINE:
+		return
+
+	AudioManager.play_sound(AudioManager.FAILURE, -15.0)
+	state = ServerState.OFFLINE
+	failure_timer.stop()
+	update_server_status()
 
 #######################
 # REPAIR
@@ -92,6 +103,7 @@ func repair() -> void:
 	update_server_status()
 	start_failure_timer()
 
+	AudioManager.play_sound(AudioManager.REPAIR)
 	print("Server repaired!")
 
 

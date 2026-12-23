@@ -40,8 +40,9 @@ func buy_server() -> void:
 
 	if GameManager.try_purchase(price):
 		spawn_server()
+		AudioManager.play_sound(AudioManager.PURCHASE)
 	else:
-		print("Not enough money!")
+		AudioManager.play_sound(AudioManager.DENIED)
 
 func set_selected(selected: bool) -> void:
 	label.visible = selected and not occupied

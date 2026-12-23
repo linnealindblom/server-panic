@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://che7b7u7dlwtl"
+path="res://.godot/imported/8_bit_mystery.wav-12cbe94daf34a0a4ef8410cc2c743492.sample"
+
+[deps]
+
+source_file="res://scripts/Musical Effects/8_bit_mystery.wav"
+dest_files=["res://.godot/imported/8_bit_mystery.wav-12cbe94daf34a0a4ef8410cc2c743492.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

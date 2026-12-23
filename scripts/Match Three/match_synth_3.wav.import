@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://n2uyd0gfai8u"
+path="res://.godot/imported/match_synth_3.wav-7028a61298cabc8fa969d370139d7297.sample"
+
+[deps]
+
+source_file="res://scripts/Match Three/match_synth_3.wav"
+dest_files=["res://.godot/imported/match_synth_3.wav-7028a61298cabc8fa969d370139d7297.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

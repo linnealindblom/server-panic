@@ -27,6 +27,10 @@ func _physics_process(_delta: float) -> void:
 	else:
 		dir.x = 0.0
 
+	if repair_progress != 0:
+		update_repair(_delta)
+		return
+		
 	velocity = dir.normalized() * speed
 	update_animation(dir)
 

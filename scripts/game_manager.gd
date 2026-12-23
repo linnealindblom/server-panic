@@ -11,6 +11,13 @@ var income: int = 0
 
 var game_over: bool = false
 
+signal incident_occurred(message: String)
+
+var income_multiplier: float = 1.0
+
+func announce_incident(message: String) -> void:
+	incident_occurred.emit(message)
+	AudioManager.play_sound(AudioManager.INCIDENT)
 
 func try_purchase(price: int) -> bool:
 	if game_over or money < price:
@@ -45,6 +52,7 @@ func update_economy() -> void:
 			Server.ServerState.OFFLINE:
 				offline += 1
 
+	income = int(income * income_multiplier)
 	money += income
 
 	if offline > 0:
@@ -72,5 +80,6 @@ func reset() -> void:
 	money = start_money
 	health = 100
 	income = 0
+	income_multiplier = 1.0
 	game_over = false
 	get_tree().paused = false

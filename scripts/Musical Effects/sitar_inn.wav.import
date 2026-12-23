@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b1w5gjpbjkoqv"
+path="res://.godot/imported/sitar_inn.wav-c701f3b72e783886d336c84779ebe40b.sample"
+
+[deps]
+
+source_file="res://scripts/Musical Effects/sitar_inn.wav"
+dest_files=["res://.godot/imported/sitar_inn.wav-c701f3b72e783886d336c84779ebe40b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

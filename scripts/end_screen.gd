@@ -18,10 +18,12 @@ func show_end_screen(won: bool) -> void:
 		title_label.text = "MISSION COMPLETE"
 		description_label.text = "Your data center is fully operational!"
 		restart_button.text = "Play Again"
+		AudioManager.play_sound(AudioManager.VICTORY)
 	else:
 		title_label.text = "SYSTEM FAILURE"
 		description_label.text = "Your data center has collapsed!"
 		restart_button.text = "Try Again"
+		AudioManager.play_sound(AudioManager.GAME_OVER)
 
 	overlay.show()
 

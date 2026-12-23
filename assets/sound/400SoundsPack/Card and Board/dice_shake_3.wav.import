@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ci50ba3y5fosh"
+path="res://.godot/imported/dice_shake_3.wav-53c45cffae6e6452c0f3feb33786ccde.sample"
+
+[deps]
+
+source_file="res://assets/sound/400SoundsPack/Card and Board/dice_shake_3.wav"
+dest_files=["res://.godot/imported/dice_shake_3.wav-53c45cffae6e6452c0f3feb33786ccde.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

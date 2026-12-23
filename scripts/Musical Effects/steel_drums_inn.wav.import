@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://1edu3ss8xnke"
+path="res://.godot/imported/steel_drums_inn.wav-f3569ca3f9278c06817465726442a7bf.sample"
+
+[deps]
+
+source_file="res://scripts/Musical Effects/steel_drums_inn.wav"
+dest_files=["res://.godot/imported/steel_drums_inn.wav-f3569ca3f9278c06817465726442a7bf.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
