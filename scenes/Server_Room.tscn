@@ -1,11 +1,14 @@
 [gd_scene format=4 uid="uid://he6dar8ctove"]
 
+[ext_resource type="Script" uid="uid://4n0lkefhfah6" path="res://scripts/server_room.gd" id="1_jvgkm"]
 [ext_resource type="Texture2D" uid="uid://c5i6m2ui85wg7" path="res://art/Modern tiles_Free/Interiors_free/16x16/Room_Builder_free_16x16.png" id="1_q7si5"]
 [ext_resource type="Script" uid="uid://w4dgh4ddi0d7" path="res://scripts/player.gd" id="1_ynfnh"]
 [ext_resource type="Texture2D" uid="uid://cxfe338oq7ysr" path="res://art/Modern tiles_Free/Interiors_free/16x16/Interiors_free_16x16.png" id="2_grtci"]
 [ext_resource type="Texture2D" uid="uid://bvfgh06u3io0m" path="res://art/Modern tiles_Free/Characters_free/Amelia_idle_anim_16x16.png" id="4_q7si5"]
 [ext_resource type="Texture2D" uid="uid://dbynfqiwyxb53" path="res://art/Modern tiles_Free/Characters_free/Amelia_run_16x16.png" id="5_grtci"]
 [ext_resource type="PackedScene" uid="uid://dum4jtvamfm7k" path="res://prefab/server_slot.tscn" id="6_cs4mh"]
+[ext_resource type="PackedScene" uid="uid://urjv43ls3jpl" path="res://prefab/hud.tscn" id="8_0jf61"]
+[ext_resource type="PackedScene" uid="uid://d3xuiaoqoatwb" path="res://prefab/end_screen.tscn" id="9_ufsv1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cs4mh"]
 texture = ExtResource("1_q7si5")
@@ -1936,6 +1939,7 @@ animations = [{
 }]
 
 [node name="Server_Room" type="Node2D" unique_id=1978190928]
+script = ExtResource("1_jvgkm")
 
 [node name="Tilemaps" type="Node2D" parent="." unique_id=1567271248]
 
@@ -1999,3 +2003,12 @@ position = Vector2(215, 232)
 
 [node name="ServerSlot7" parent="Entities" unique_id=358945092 instance=ExtResource("6_cs4mh")]
 position = Vector2(247, 232)
+
+[node name="EconomyTimer" type="Timer" parent="." unique_id=1241418540]
+autostart = true
+
+[node name="HUD" parent="." unique_id=823619740 instance=ExtResource("8_0jf61")]
+
+[node name="EndScreen" parent="." unique_id=1182535966 instance=ExtResource("9_ufsv1")]
+
+[connection signal="timeout" from="EconomyTimer" to="." method="_on_economy_timer_timeout"]

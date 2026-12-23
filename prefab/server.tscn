@@ -10,6 +10,12 @@ size = Vector2(130, 58.333435)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0jf61"]
 size = Vector2(216.2088, 95.266075)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bommn"]
+bg_color = Color(0.14901961, 0.19215687, 0.23921569, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_it4ia"]
+bg_color = Color(0.31320012, 0.78125, 0.24714531, 1)
+
 [node name="Server" type="StaticBody2D" unique_id=220201591]
 scale = Vector2(0.2, 0.2)
 script = ExtResource("1_bommn")
@@ -47,6 +53,17 @@ one_shot = true
 [node name="StatusLight" type="Node2D" parent="." unique_id=904587407]
 position = Vector2(39.999996, -79.99999)
 script = ExtResource("3_aimsd")
+
+[node name="RepairBar" type="ProgressBar" parent="." unique_id=1179299581]
+z_index = 10
+offset_left = -75.0
+offset_top = -165.0
+offset_right = 74.999985
+offset_bottom = -138.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bommn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_it4ia")
+show_percentage = false
 
 [connection signal="body_entered" from="interactionArea" to="." method="_on_interaction_area_body_entered"]
 [connection signal="body_exited" from="interactionArea" to="." method="_on_interaction_area_body_exited"]

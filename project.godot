@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="server-panic"
-run/main_scene="uid://he6dar8ctove"
+run/main_scene="uid://bnhnplpcdy01c"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*uid://dxggrfttj7ms1"
 
 [display]
 

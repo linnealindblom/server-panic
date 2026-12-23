@@ -11,6 +11,9 @@ var selected_server_slot: ServerSlot = null
 
 var nearby_servers: Array[Server] = []
 
+var repair_progress: float = 0.0
+var repair_target: Server = null
+
 func _physics_process(_delta: float) -> void:
 	var dir = Input.get_vector(
 		"move_left",
@@ -29,6 +32,7 @@ func _physics_process(_delta: float) -> void:
 
 	move_and_slide()
 	update_selected_server()
+	update_repair(_delta)
 	
 func update_animation(direction: Vector2) -> void:
 	if direction == Vector2.ZERO:
@@ -50,11 +54,8 @@ func update_animation(direction: Vector2) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
-		if selected_server != null:
-			selected_server.repair()
-		elif selected_server_slot != null:
-			selected_server_slot.spawn_server()
-
+		if selected_server == null and selected_server_slot != null:
+			selected_server_slot.buy_server()
 
 func update_selected_server() -> void:
 	var closest = get_closest_server()
@@ -109,3 +110,35 @@ func remove_server_slot(server_slot: ServerSlot) -> void:
 	if selected_server_slot != null and selected_server_slot == server_slot:
 		selected_server_slot.set_selected(false)
 		selected_server_slot = null
+
+func update_repair(delta: float) -> void:
+	if not Input.is_action_pressed("interact") or selected_server == null:
+		cancel_repair()
+		return
+
+	if repair_target != selected_server:
+		cancel_repair()
+		repair_target = selected_server
+
+	var duration = repair_target.get_repair_duration()
+
+	if duration <= 0.0:
+		cancel_repair()
+		return
+
+	repair_progress += delta
+
+	repair_target.show_repair_progress(
+		clampf(repair_progress / duration, 0.0, 1.0)
+	)
+
+	if repair_progress >= duration:
+		repair_target.repair()
+		cancel_repair()
+
+func cancel_repair() -> void:
+	if is_instance_valid(repair_target):
+		repair_target.hide_repair_progress()
+
+	repair_progress = 0.0
+	repair_target = null

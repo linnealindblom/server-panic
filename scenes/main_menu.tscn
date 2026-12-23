@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bnhnplpcdy01c"]
+
+[ext_resource type="Script" uid="uid://3gep7cuyssfn" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+
+[node name="MainMenu" type="Control" unique_id=1395974374]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="Background" type="ColorRect" parent="." unique_id=43274415]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.425, 0.42406088, 0.42124352, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1808114358]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=370471055]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1766875840]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "Server Panic"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=426223587]
+layout_mode = 2
+text = "Manage a server empire"
+
+[node name="InstructionsLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1534890896]
+layout_mode = 2
+text = "Play play"
+
+[node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1845714667]
+layout_mode = 2
+text = "Start Game"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1397993857]
+layout_mode = 2
+text = "Quit"
+
+[node name="ControlsLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1968196048]
+layout_mode = 2

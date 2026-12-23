@@ -15,8 +15,10 @@ func _ready() -> void:
 	label.hide()
 	label.text = "[E] Buy server - $%d" % price
 
+	add_to_group("server_slots")
 	if starts_occupied:
 		spawn_server()
+		
 
 
 func spawn_server() -> void:
@@ -30,7 +32,17 @@ func spawn_server() -> void:
 	occupied = true
 	placeholder.hide()
 	label.hide()
-	
+	GameManager.stats_changed.emit()
+
+func buy_server() -> void:
+	if occupied or server_prefab == null:
+		return
+
+	if GameManager.try_purchase(price):
+		spawn_server()
+	else:
+		print("Not enough money!")
+
 func set_selected(selected: bool) -> void:
 	label.visible = selected and not occupied
 

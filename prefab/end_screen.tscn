@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://d3xuiaoqoatwb"]
+
+[ext_resource type="Script" uid="uid://cie6qwy3rqdbs" path="res://scripts/end_screen.gd" id="1_paa0s"]
+
+[node name="EndScreen" type="CanvasLayer" unique_id=1182535966]
+process_mode = 3
+layer = 10
+script = ExtResource("1_paa0s")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=1632057451]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6901961)
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay" unique_id=11730070]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Overlay/CenterContainer" unique_id=1302049143]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer/PanelContainer" unique_id=672537269]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Overlay/CenterContainer/PanelContainer/VBoxContainer" unique_id=1712070854]
+layout_mode = 2
+text = "Server Panic"
+
+[node name="DescriptionLabel" type="Label" parent="Overlay/CenterContainer/PanelContainer/VBoxContainer" unique_id=808477884]
+layout_mode = 2
+
+[node name="RestartButton" type="Button" parent="Overlay/CenterContainer/PanelContainer/VBoxContainer" unique_id=1030467804]
+layout_mode = 2
+text = "Play Again"
